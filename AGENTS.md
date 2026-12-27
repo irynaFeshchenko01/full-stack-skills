@@ -5,6 +5,7 @@ Skills for AI coding agents, one per stack. Every new or changed skill starts fr
 ## Layout
 
 - `skills/<name>/SKILL.md`: the skills themselves. An empty file is a placeholder.
+- `skills/angular/.upstream/`: the Angular team's official skills, as Git submodules. If the folders are empty, run `git submodule update --init`. Never edit files in them.
 - `openspec/specs/`: current, agreed specs, one folder per capability.
 - `openspec/changes/`: changes in progress. Finished ones are in `openspec/changes/archive/`.
 - `openspec/config.yaml`: this project's rules for writing proposals, specs and tasks.
@@ -35,6 +36,7 @@ Every skill must comply with the [skill-format spec](openspec/specs/skill-format
 - Start with YAML frontmatter containing `name` (same as the folder) and `description`.
 - In the description, say what the skill does and when to use it, in at most 1024 characters.
 - Move detail that only some requests need into separate files in the skill's folder. Link to each from `SKILL.md` and say when to read it.
+- Link to third-party material as a Git submodule of the publisher's own repo; never copy it in. Put it in a folder whose name starts with a dot, so that Codex does not list its skills. Link to its entry points from `SKILL.md`, and write anything that should differ in your own `SKILL.md`.
 - An empty `SKILL.md` is a placeholder. Once it has any content, all of the above applies.
 
 If this summary and the spec disagree, follow the spec.
