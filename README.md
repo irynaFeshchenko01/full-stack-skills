@@ -2,11 +2,11 @@
 
 Skills for AI coding agents: Angular, React, .NET and Python.
 
-> The Angular skill is ready to use, and supports Angular 16 to 22. The React, .NET and Python skills are empty placeholders, and each will be written through the workflow below.
+> The Angular skills are ready to use: `angular` for everyday work on Angular 16 to 22, and `angular-upgrade` for moving a project from Angular 16–21 to a later major version, up to 22. Install both if you want upgrades. The React, .NET and Python skills are empty placeholders, and each will be written through the workflow below.
 
 ## Setup
 
-The Angular skill uses the Angular team's official skills for Angular 21 and 22, linked as Git submodules. For Angular 16 to 20 it adds notes of its own, in `skills/angular/references/`. Clone with them included:
+The `angular` skill uses the Angular team's official skills for Angular 21 and 22, linked as Git submodules. For Angular 16 to 20 it adds notes of its own, in `skills/angular/references/`. Clone with them included:
 
 ```sh
 git clone --recurse-submodules https://github.com/irynaFeshchenko01/full-stack-skills.git
@@ -18,7 +18,7 @@ In an existing clone, or in each new worktree, run:
 git submodule update --init
 ```
 
-A zip download of this repo does not include the submodules, so the Angular skill is incomplete there.
+A zip download of this repo does not include the submodules, so the `angular` skill is incomplete there.
 
 To change skills, you also need Node.js 20.19 or later and the OpenSpec CLI:
 
@@ -60,7 +60,7 @@ Typos, formatting and repo tooling don't need a spec. See [AGENTS.md](AGENTS.md)
    git add skills/angular/.upstream/v22
    ```
 
-Then review what changed upstream. After updating `v21`, also compare it with the notes in `skills/angular/references/`, because they correct the v21 guidance for Angular 16 to 20. If it affects what the Angular skill does, start with a spec.
+Then review what changed upstream. After updating `v21`, also compare it with the notes in `skills/angular/references/`, because they correct the v21 guidance for Angular 16 to 20. If it affects what the `angular` skill does, start with a spec.
 
 ## Checks
 
