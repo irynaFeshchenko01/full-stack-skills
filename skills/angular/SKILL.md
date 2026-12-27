@@ -1,18 +1,19 @@
 ---
 name: angular
-description: Builds and changes Angular (v2+) applications using the Angular team's official guidance for the project's exact version, with every route lazy loaded. Use for any work in a project that depends on @angular/core, such as components, templates, routing, signals, forms, services, HTTP, SSR, styling, testing or upgrades, and for creating a new Angular app. Do not use for AngularJS (1.x) or for other frameworks such as React or Vue.
+description: Builds and changes Angular (v2+) applications using guidance that matches the project's exact version, from Angular 16 to 22, with every route lazy loaded. Use for any work in a project that depends on @angular/core, such as components, templates, routing, signals, forms, services, HTTP, SSR, styling, testing or upgrades, and for creating a new Angular app. Do not use for AngularJS (1.x) or for other frameworks such as React or Vue.
 ---
 
 # Angular
 
-This skill adds three rules to the Angular team's official guidance: put the project's own rules first, match the project's version, and lazy load every route. The official guidance is in `.upstream/`, one folder per major version.
+This skill adds three rules to the Angular team's official guidance: put the project's own rules first, match the project's version, and lazy load every route. The official guidance is in `.upstream/`, for Angular 21 and 22. For Angular 16 to 20, notes in `references/` say what differs from the v21 guidance.
 
 Follow instructions in this order:
 
 1. The user's request
 2. The project's rules
 3. This file
-4. The official guidance
+4. The version notes in `references/`
+5. The official guidance
 
 ## 1. Check the project's own rules
 
@@ -25,7 +26,7 @@ Do this before giving advice or writing code. Project rules are the skills and i
 
 Search the disk, including hidden folders. Don't rely on your list of loaded skills, because a project skill that is also named `angular` may be missing from it. Read the descriptions of the skills you find, then read in full those that are relevant to the task. Ignore installed copies of this skill. If project rules disagree with each other, the one nearest to the code you are changing wins.
 
-**Compare them** with this file and the official guidance, once you have read the guidance in step 3 and before you write code. Look only at topics the task needs:
+**Compare them** with this file, the version notes and the official guidance, once you have read those in step 3 and before you write code. Look only at topics the task needs:
 
 | Who covers the topic | What to do |
 |---|---|
@@ -51,33 +52,60 @@ Do this before giving advice or writing code. Use the first of these that exists
 
 `ng version` can report a globally installed CLI, so don't rely on it for the project's version.
 
-## 3. Read the official guidance for that version
+## 3. Read the guidance for that version
 
-| Project's version | Working in a project | Creating a new app |
-|---|---|---|
-| 22 or newer | [v22 developer guide](.upstream/v22/angular-developer/SKILL.md) | [v22 new app guide](.upstream/v22/angular-new-app/SKILL.md) |
-| 21 or older | [v21 developer guide](.upstream/v21/angular-developer/SKILL.md) | [v21 new app guide](.upstream/v21/angular-new-app/SKILL.md) |
+| Project's version | Read, in this order |
+|---|---|
+| 22 or newer | [v22 developer guide](.upstream/v22/angular-developer/SKILL.md) |
+| 21 | [v21 developer guide](.upstream/v21/angular-developer/SKILL.md) |
+| 20 | [v20 notes](references/v20.md), then the v21 developer guide |
+| 19 | [v19 notes](references/v19.md), then the v21 developer guide |
+| 18 | [v18 notes](references/v18.md), then the v21 developer guide |
+| 17 | [v17 notes](references/v17.md), then the v21 developer guide |
+| 16 | [v16 notes](references/v16.md), then the v21 developer guide |
+| 15 or older | The v16 notes, then the v21 developer guide. Tell the user that this version is not fully supported |
 
-- Read the developer guide for any work in an existing project. It links to references by topic; read the ones the task needs.
-- Read the new app guide only to create an app. Use v22 unless the user asks for an older version. Once the app exists, repeat step 2 and switch to the developer guide for the version that was installed.
-- Use one version's folder only. Don't mix them.
+- The developer guide links to references by topic. Read the ones the task needs.
+- Where the notes and the v21 guidance disagree, follow the notes. The v21 examples use APIs that older versions lack, so check each one against the notes before you copy it.
+- Read one version only. Don't mix them, and don't read notes for another version.
 
-**If the folder is empty,** the official guidance has not been fetched. Tell the user, and give them this command to run in the repo that contains this skill:
+**To create an app,** use Angular 22 unless the user asks for another version:
+
+- 22: [v22 new app guide](.upstream/v22/angular-new-app/SKILL.md)
+- 21: [v21 new app guide](.upstream/v21/angular-new-app/SKILL.md)
+- 16 to 20: "Creating an app" in that version's notes. Don't use the new app guides, because older CLIs lack some of their options.
+
+Once the app exists, repeat step 2 and use the table above for the version that was installed.
+
+**For more detail on Angular 16 to 20,** use the docs that the notes link to. Don't use angular.dev without a version, even where the v21 guidance links to it, because it describes the latest release.
+
+**If the folder in `.upstream/` is empty,** the official guidance has not been fetched. Tell the user, and give them this command to run in the repo that contains this skill:
 
 ```sh
 git submodule update --init
 ```
 
-Then continue with the project's rules and this file, and use https://angular.dev for the rest.
+Then continue with the project's rules, this file and the version notes. For the rest, use the docs that the notes link to, or https://angular.dev on Angular 21 or newer.
 
 ### Check that an API exists before using it
 
 Never use an API that the project's version lacks. Check when:
 
-- the project is not on Angular 21 or 22, because the guidance was written for a different version
-- the guidance gives a minimum version, such as "requires Angular v22.2"
+- the project is not on Angular 21 or 22, because the official guidance was written for a different version
+- the guidance or the notes give a minimum version, such as "requires Angular v22.2" or "from 17.1"
 
 To check, search for the API in the installed package's type definitions, such as `node_modules/@angular/core`. Template syntax such as `@boundary` is not in the type definitions, so compare version numbers instead. If the API is missing, use an alternative that the project's version has.
+
+### Avoid preview APIs on versions older than 21
+
+On Angular 20 and older, don't introduce an API that is in developer preview or experimental in the project's version. The notes list them with stable alternatives. Use one only if:
+
+- the user asks for it
+- a project rule requires it
+- the project already uses that API
+- it is `@defer` on Angular 17, which step 4 asks for
+
+On Angular 21 and newer, follow the official guidance.
 
 ## 4. Lazy load every route
 
