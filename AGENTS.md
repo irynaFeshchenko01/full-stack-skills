@@ -49,4 +49,5 @@ Run these before finishing. CI runs the same ones:
 ```sh
 openspec validate --all --strict --no-interactive
 openspec validate --archived --no-interactive
+scripts/test-install.sh
 ```
