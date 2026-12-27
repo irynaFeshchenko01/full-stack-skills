@@ -1,6 +1,6 @@
 ---
 name: angular
-description: Builds and changes Angular (v2+) applications using guidance that matches the project's exact version, from Angular 16 to 22, with every route lazy loaded. Use for any work in a project that depends on @angular/core, such as components, templates, routing, signals, forms, services, HTTP, SSR, styling, testing or upgrades, and for creating a new Angular app. Do not use for AngularJS (1.x) or for other frameworks such as React or Vue.
+description: Builds and changes Angular (v2+) applications using guidance that matches the project's exact version, from Angular 16 to 22, with every route lazy loaded. Use for any work in a project that depends on @angular/core, such as components, templates, routing, signals, forms, services, HTTP, SSR, styling or testing, and for creating a new Angular app. Do not use for upgrading to another Angular major version (use angular-upgrade), for AngularJS (1.x) or for other frameworks such as React or Vue.
 ---
 
 # Angular
@@ -14,6 +14,8 @@ Follow instructions in this order:
 3. This file
 4. The version notes in `references/`
 5. The official guidance
+
+**Upgrades:** to move a project to another Angular major version, use the `angular-upgrade` skill instead of this one. If it is not installed, tell the user, and point to the official guide at https://angular.dev/update-guide.
 
 ## 1. Check the project's own rules
 
