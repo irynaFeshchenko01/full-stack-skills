@@ -2,11 +2,11 @@
 
 Skills for AI coding agents: Angular, React, .NET and Python.
 
-> The Angular skill is ready to use. The React, .NET and Python skills are empty placeholders, and each will be written through the workflow below.
+> The Angular skill is ready to use, and supports Angular 16 to 22. The React, .NET and Python skills are empty placeholders, and each will be written through the workflow below.
 
 ## Setup
 
-The Angular skill uses the Angular team's official skills, linked as Git submodules. Clone with them included:
+The Angular skill uses the Angular team's official skills for Angular 21 and 22, linked as Git submodules. For Angular 16 to 20 it adds notes of its own, in `skills/angular/references/`. Clone with them included:
 
 ```sh
 git clone --recurse-submodules https://github.com/irynaFeshchenko01/full-stack-skills.git
@@ -60,7 +60,7 @@ Typos, formatting and repo tooling don't need a spec. See [AGENTS.md](AGENTS.md)
    git add skills/angular/.upstream/v22
    ```
 
-Then review what changed upstream. If it affects what the Angular skill does, start with a spec.
+Then review what changed upstream. After updating `v21`, also compare it with the notes in `skills/angular/references/`, because they correct the v21 guidance for Angular 16 to 20. If it affects what the Angular skill does, start with a spec.
 
 ## Checks
 
