@@ -1,0 +1,145 @@
+# angular Specification
+
+## Purpose
+
+Defines when the Angular skill applies and what an agent does once it has loaded it: follow the official Angular guidance for the project's version, and lazy load every route.
+
+## Requirements
+
+### Requirement: Triggering
+The skill SHALL trigger for work on Angular (version 2 or newer) applications and libraries, and for creating new Angular applications. It MUST NOT trigger for AngularJS 1.x or for other frameworks.
+
+#### Scenario: Work in an Angular project
+- **WHEN** the user asks for a settings page in a project that depends on `@angular/core`
+- **THEN** the skill triggers
+
+#### Scenario: New Angular app
+- **WHEN** the user asks to create a new Angular app
+- **THEN** the skill triggers
+
+#### Scenario: React project
+- **WHEN** the user asks for a new page in a React project
+- **THEN** the skill does not trigger
+
+#### Scenario: AngularJS project
+- **WHEN** the user asks to fix a controller in an AngularJS 1.x project
+- **THEN** the skill does not trigger
+
+### Requirement: Version detection
+Before giving guidance or writing code, the agent SHALL determine the project's Angular version. It MUST prefer the installed `@angular/core` nearest to the code being changed, then the lockfile, then the range in `package.json`.
+
+#### Scenario: Installed version differs from the range
+- **WHEN** `package.json` allows `^21.0.0` and the installed `@angular/core` is 21.2.28
+- **THEN** the agent uses 21.2.28
+
+#### Scenario: Dependencies are not installed
+- **WHEN** `node_modules` is missing and the lockfile resolves `@angular/core` to 22.3.4
+- **THEN** the agent uses 22.3.4
+
+#### Scenario: New app
+- **WHEN** the agent has just created a new Angular app
+- **THEN** it reads the version that was installed before it writes further code
+
+### Requirement: Supported versions
+The skill SHALL fully support Angular 21 and 22, using only the official guidance for the project's major version. For other versions it SHALL use the nearest supported major's guidance.
+
+#### Scenario: Angular 22
+- **WHEN** the project runs Angular 22.x
+- **THEN** the agent uses only the v22 guidance
+
+#### Scenario: Angular 21
+- **WHEN** the project runs Angular 21.x
+- **THEN** the agent uses only the v21 guidance
+
+#### Scenario: Older version
+- **WHEN** the project runs Angular 20 or older
+- **THEN** the agent uses the v21 guidance
+
+#### Scenario: Newer version
+- **WHEN** the project runs Angular 23 or newer
+- **THEN** the agent uses the v22 guidance
+
+#### Scenario: New app with no version requested
+- **WHEN** the user asks for a new app without naming a version
+- **THEN** the agent uses the v22 guidance to create it, then the guidance for the version that was installed
+
+### Requirement: API availability
+The agent MUST NOT use an API that the project's Angular version does not provide. When the project is not on a supported major, or the guidance names a minimum version, the agent SHALL check the API against the installed `@angular/core` or the relevant Angular package before using it.
+
+#### Scenario: Guidance is newer than the project
+- **WHEN** the project runs Angular 20 and the v21 guidance recommends an API that Angular 20 lacks
+- **THEN** the agent uses an alternative that Angular 20 provides
+
+#### Scenario: Minimum minor version
+- **WHEN** the project runs Angular 22.0 and the guidance says `@boundary` requires 22.2
+- **THEN** the agent does not use `@boundary`
+
+### Requirement: Lazy-loaded routes
+Every application route that renders a component SHALL be lazy loaded, including the landing page, child routes and not-found pages. This rule overrides the official guidance. Only an explicit request from the user overrides it.
+
+#### Scenario: Landing page
+- **WHEN** the agent adds a home page at the root path
+- **THEN** the route uses `loadComponent`, although the official guidance recommends eager loading
+
+#### Scenario: Feature area
+- **WHEN** the agent adds an admin area with two child pages
+- **THEN** the area uses `loadChildren` and each child page uses `loadComponent`
+
+#### Scenario: Eager example in the official guidance
+- **WHEN** the agent follows an official example that sets `component` on a route
+- **THEN** it writes the route with `loadComponent` instead
+
+#### Scenario: User asks for an eager route
+- **WHEN** the user explicitly asks for one route to load eagerly
+- **THEN** the agent makes that route eager and keeps the others lazy
+
+#### Scenario: Version without standalone lazy loading
+- **WHEN** the project runs Angular 13 or older, which has no `loadComponent`
+- **THEN** the agent uses `loadChildren` with an NgModule
+
+#### Scenario: Routes defined in a test
+- **WHEN** the agent defines routes only inside a unit test
+- **THEN** those routes may be eager
+
+### Requirement: Existing eager routes
+The agent SHALL point out existing eager routes that it finds while working on routing, and MUST NOT convert them unless the user asks.
+
+#### Scenario: Adding a route beside eager ones
+- **WHEN** the user asks for a new route in a file that has eager routes
+- **THEN** the new route is lazy, the existing ones are unchanged, and the agent mentions them
+
+### Requirement: Deferred content
+On Angular 17 or newer, the agent SHALL use `@defer` for heavy content it adds that is not visible on first load. It MUST NOT defer content that is visible on first load.
+
+#### Scenario: Heavy content below the fold
+- **WHEN** the agent adds a large chart far down a page
+- **THEN** it puts the chart in a `@defer` block
+
+#### Scenario: Content visible on first load
+- **WHEN** the agent adds a page's main heading and hero image
+- **THEN** it does not defer them
+
+### Requirement: Lazy loading is verified
+After adding or changing routes, the agent SHALL build the application and confirm that each new lazy route has its own lazy chunk. If the build cannot run, it MUST say that this was not verified.
+
+#### Scenario: Component is also imported eagerly
+- **WHEN** a new route's component has no lazy chunk because another file imports it statically
+- **THEN** the agent removes the static import, or tells the user why it must stay
+
+### Requirement: Official guidance source
+The official guidance SHALL come from the Angular team's own repository, linked at an exact commit for each supported major. This repo MUST NOT contain copies of it.
+
+#### Scenario: Fetching the guidance
+- **WHEN** a user clones this repo with its submodules
+- **THEN** the v21 and v22 guidance is present and identical to the linked commits
+
+#### Scenario: Angular publishes new guidance
+- **WHEN** the Angular team updates its skills
+- **THEN** the skill keeps using the linked commit until someone updates the link in this repo
+
+### Requirement: Missing guidance
+If the official guidance for the project's version has not been fetched, the agent SHALL say so and give the command that fetches it. It MUST still follow this skill's own rules, and use the documentation on angular.dev for the rest.
+
+#### Scenario: Cloned without submodules
+- **WHEN** the project runs Angular 22 and the v22 guidance folder is empty
+- **THEN** the agent tells the user to run `git submodule update --init` in this repo, and still lazy loads the routes it adds

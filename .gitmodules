@@ -1,0 +1,6 @@
+[submodule "angular-skills-v21"]
+	path = skills/angular/.upstream/v21
+	url = https://github.com/angular/skills
+[submodule "angular-skills-v22"]
+	path = skills/angular/.upstream/v22
+	url = https://github.com/angular/skills
