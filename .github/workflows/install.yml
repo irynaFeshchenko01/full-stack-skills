@@ -1,0 +1,24 @@
+name: Install
+
+# Runs only after a merge: a new version can be installed once it is on main.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install from GitHub
+        run: scripts/test-install.sh "https://github.com/$GITHUB_REPOSITORY/tree/main/skills"

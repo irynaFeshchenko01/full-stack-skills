@@ -44,9 +44,10 @@ If this summary and the spec disagree, follow the spec.
 
 ## Checks
 
-Run these before finishing. CI runs the same ones:
+Run these before finishing. CI runs the `openspec` ones on pull requests, and tests the installation from GitHub after a merge to `main`:
 
 ```sh
 openspec validate --all --strict --no-interactive
 openspec validate --archived --no-interactive
+scripts/test-install.sh
 ```
