@@ -75,7 +75,7 @@ The agent MUST NOT use an API that the project's Angular version does not provid
 - **THEN** the agent does not use `@boundary`
 
 ### Requirement: Lazy-loaded routes
-Every application route that renders a component SHALL be lazy loaded, including the landing page, child routes and not-found pages. This rule overrides the official guidance. Only an explicit request from the user overrides it.
+Every application route that renders a component SHALL be lazy loaded, including the landing page, child routes and not-found pages. This rule overrides the official guidance. Only an explicit request from the user or a project rule overrides it.
 
 #### Scenario: Landing page
 - **WHEN** the agent adds a home page at the root path
@@ -100,6 +100,10 @@ Every application route that renders a component SHALL be lazy loaded, including
 #### Scenario: Routes defined in a test
 - **WHEN** the agent defines routes only inside a unit test
 - **THEN** those routes may be eager
+
+#### Scenario: Project rule asks for eager routes
+- **WHEN** a project rule says that landing pages load eagerly, and the user chose that rule, has no preference, or cannot be asked
+- **THEN** the landing page route is eager and the other routes are lazy
 
 ### Requirement: Existing eager routes
 The agent SHALL point out existing eager routes that it finds while working on routing, and MUST NOT convert them unless the user asks.
@@ -143,3 +147,30 @@ If the official guidance for the project's version has not been fetched, the age
 #### Scenario: Cloned without submodules
 - **WHEN** the project runs Angular 22 and the v22 guidance folder is empty
 - **THEN** the agent tells the user to run `git submodule update --init` in this repo, and still lazy loads the routes it adds
+
+### Requirement: Project rules in Angular work
+The skill SHALL give the project's rules priority over its own rules and the official Angular guidance, as the `skill-format` spec defines. A project rule does not override the API availability requirement: if it needs an API that the project's Angular version lacks, the agent MUST NOT use that API and MUST tell the user.
+
+#### Scenario: Project skill requires eager routes
+- **WHEN** the user asks for a new page and a project skill says that all routes load eagerly
+- **THEN** the agent asks which rule to use, with eager loading as the default
+
+#### Scenario: Eager routes in a non-interactive session
+- **WHEN** the same project is used in a session where the agent cannot ask
+- **THEN** the new route is eager, and the agent mentions that the skill recommends lazy loading
+
+#### Scenario: Project rules don't mention routing
+- **WHEN** the project's `AGENTS.md` only sets a naming convention for components
+- **THEN** the agent follows the convention and lazy loads the new route
+
+#### Scenario: Project differs from the official guidance
+- **WHEN** the project's `CLAUDE.md` requires reactive forms and the official guidance recommends signal forms
+- **THEN** the agent treats it as a conflict, with reactive forms as the default
+
+#### Scenario: Project skill named angular
+- **WHEN** the project has its own skill named `angular`
+- **THEN** the agent finds it and follows it as a project rule
+
+#### Scenario: Project rule needs a missing API
+- **WHEN** a project rule requires `@boundary` and the project runs Angular 22.0
+- **THEN** the agent does not use `@boundary`, and tells the user that it requires 22.2
